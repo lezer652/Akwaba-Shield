@@ -1,0 +1,65 @@
+<div id="elastic" class="tab-pane">
+  <div class="elastic-layout">
+    <section class="panel elastic-hero">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title"><i data-lucide="database-zap"></i> Elastic Analytics</div>
+          <p class="elastic-subtitle">Archivage long terme, investigation Kibana et resynchronisation des donnees SOC.</p>
+        </div>
+        <div class="elastic-actions">
+          <button class="btn ghost" onclick="loadElasticAnalytics(true)"><i data-lucide="refresh-cw"></i> Actualiser</button>
+          <button class="btn primary" onclick="resyncElasticHistory()"><i data-lucide="send"></i> Exporter historique</button>
+        </div>
+      </div>
+      <div class="panel-body">
+        <div id="elastic-summary" class="elastic-summary">
+          <div class="empty-state">Chargement de l'etat Elasticsearch...</div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title"><i data-lucide="chart-no-axes-combined"></i> Elastic Intelligence</div>
+          <p class="elastic-subtitle">Statistiques calculees depuis Elasticsearch pour verifier ce qui est reellement indexe.</p>
+        </div>
+        <select id="elastic-stats-period" class="filter-select" onchange="loadElasticStats()">
+          <option value="24h">24H</option>
+          <option value="7d">7J</option>
+          <option value="30d">30J</option>
+          <option value="all">All time</option>
+        </select>
+      </div>
+      <div class="panel-body">
+        <div id="elastic-stats" class="elastic-stats-grid">
+          <div class="empty-state">Chargement des statistiques Elastic...</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title"><i data-lucide="table-properties"></i> Index Akwaba</div>
+      </div>
+      <div class="panel-body">
+        <div id="elastic-indices" class="elastic-index-grid">
+          <div class="empty-state">Aucun index charge.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title"><i data-lucide="layout-dashboard"></i> Dashboard Kibana recommande</div>
+      </div>
+      <div class="panel-body">
+        <div id="elastic-dashboard-spec" class="elastic-spec-list">
+          <div class="empty-state">Chargement du plan dashboard...</div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

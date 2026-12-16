@@ -1,0 +1,144 @@
+.soc-editor-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  justify-content: flex-end;
+  background: rgba(15, 23, 42, .46);
+  backdrop-filter: blur(3px);
+}
+
+.soc-editor-backdrop.open {
+  display: flex;
+}
+
+.soc-editor {
+  width: min(680px, 100%);
+  height: 100%;
+  overflow-y: auto;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border-subtle);
+  box-shadow: -20px 0 60px rgba(15, 23, 42, .18);
+}
+
+.soc-editor-header,
+.soc-editor-footer {
+  position: sticky;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+  background: var(--bg-card);
+}
+
+.soc-editor-header {
+  top: 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.soc-editor-footer {
+  bottom: 0;
+  justify-content: flex-end;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.soc-editor-body {
+  padding: 24px;
+}
+
+.soc-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 180px;
+  gap: 18px;
+}
+
+.soc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 18px;
+}
+
+.soc-field.full {
+  grid-column: 1 / -1;
+}
+
+.soc-field label {
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.soc-field input,
+.soc-field textarea,
+.soc-field select {
+  width: 100%;
+  padding: 11px 12px;
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  outline: none;
+}
+
+.soc-field textarea {
+  min-height: 92px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.soc-field input:focus,
+.soc-field textarea:focus,
+.soc-field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.soc-step {
+  display: grid;
+  grid-template-columns: 32px 1fr 36px;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.soc-step-number {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.soc-form-error {
+  display: none;
+  margin-bottom: 16px;
+  padding: 10px 12px;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border: 1px solid rgba(239, 68, 68, .2);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.soc-form-error.visible {
+  display: block;
+}
+
+body.soc-editor-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .soc-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .soc-editor-body,
+  .soc-editor-header,
+  .soc-editor-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}

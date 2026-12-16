@@ -1,0 +1,88 @@
+<div id="soc-editor-backdrop" class="soc-editor-backdrop" role="dialog" aria-modal="true" aria-labelledby="soc-editor-title">
+  <aside class="soc-editor">
+    <form id="soc-form" onsubmit="saveKnowledge(event)">
+      <header class="soc-editor-header">
+        <div>
+          <div class="panel-title" id="soc-editor-title">Nouvelle fiche SOC</div>
+          <div class="card-sub">Connaissance utilisée pour enrichir automatiquement l'analyse OODA</div>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeKnowledgeEditor()" title="Fermer" aria-label="Fermer">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+
+      <div class="soc-editor-body">
+        <input type="hidden" id="soc-original-id">
+        <div id="soc-form-error" class="soc-form-error"></div>
+        <div class="soc-form-grid">
+          <div class="soc-field">
+            <label for="soc-title">Titre</label>
+            <input id="soc-title" type="text" maxlength="160" required>
+          </div>
+          <div class="soc-field">
+            <label for="soc-confidence">Niveau de confiance</label>
+            <select id="soc-confidence">
+              <option value="low">Faible</option>
+              <option value="medium">Moyen</option>
+              <option value="high">Élevé</option>
+            </select>
+          </div>
+          <div class="soc-field full">
+            <label for="soc-signatures">Signatures connues</label>
+            <textarea id="soc-signatures" required></textarea>
+          </div>
+          <div class="soc-field full">
+            <label for="soc-explanation">Explication</label>
+            <textarea id="soc-explanation"></textarea>
+          </div>
+          <div class="soc-field full">
+            <label for="soc-risk">Risque</label>
+            <textarea id="soc-risk"></textarea>
+          </div>
+          <div class="soc-field full">
+            <label for="soc-false-positive">Faux positif connu</label>
+            <textarea id="soc-false-positive"></textarea>
+          </div>
+          <div class="soc-field full">
+            <label for="soc-action">Action recommandée</label>
+            <textarea id="soc-action"></textarea>
+          </div>
+          <div class="soc-field full">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <label>Playbook associé</label>
+              <button type="button" class="btn ghost" onclick="addKnowledgeStep()">
+                <i data-lucide="plus"></i> Ajouter une étape
+              </button>
+            </div>
+            <div id="soc-playbook-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="soc-editor-footer">
+        <button type="button" class="btn ghost" onclick="closeKnowledgeEditor()">Annuler</button>
+        <button type="submit" id="soc-save" class="btn primary">
+          <i data-lucide="save"></i> Enregistrer
+        </button>
+      </footer>
+    </form>
+  </aside>
+</div>
+
+<div id="soc-delete-backdrop" class="soc-editor-backdrop" role="dialog" aria-modal="true">
+  <div class="panel" style="width:min(440px,calc(100% - 32px));margin:auto;">
+    <div class="panel-header">
+      <div class="panel-title"><i data-lucide="trash-2"></i> Supprimer la fiche</div>
+      <button class="icon-btn" onclick="closeKnowledgeDelete()" title="Fermer"><i data-lucide="x"></i></button>
+    </div>
+    <div class="panel-body">
+      <input type="hidden" id="soc-delete-id">
+      <p style="line-height:1.55;">La fiche <strong id="soc-delete-name"></strong> ne sera plus utilisée pour enrichir les analyses OODA.</p>
+      <div id="soc-delete-error" class="soc-form-error"></div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px;">
+        <button class="btn ghost" onclick="closeKnowledgeDelete()">Annuler</button>
+        <button class="btn primary" onclick="confirmKnowledgeDelete()">Supprimer</button>
+      </div>
+    </div>
+  </div>
+</div>

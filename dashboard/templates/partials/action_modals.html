@@ -1,0 +1,28 @@
+<div id="action-modal-backdrop" class="action-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="action-modal-title">
+  <div class="action-modal">
+    <form id="action-modal-form" onsubmit="submitActionModal(event)">
+      <header class="action-modal-header">
+        <div>
+          <div id="action-modal-title" class="panel-title">Action</div>
+          <p id="action-modal-subtitle" class="action-modal-subtitle"></p>
+        </div>
+        <button type="button" class="icon-btn" onclick="closeActionModal()" title="Fermer" aria-label="Fermer">
+          <i data-lucide="x"></i>
+        </button>
+      </header>
+      <div class="action-modal-body">
+        <input id="action-modal-type" type="hidden">
+        <input id="action-modal-target" type="hidden">
+        <label class="action-field">
+          <span id="action-modal-label">Raison</span>
+          <textarea id="action-modal-text" rows="5" placeholder="Saisir une justification claire..."></textarea>
+        </label>
+        <div id="action-modal-error" class="action-modal-error"></div>
+      </div>
+      <footer class="action-modal-footer">
+        <button type="button" class="btn ghost" onclick="closeActionModal()">Annuler</button>
+        <button id="action-modal-submit" type="submit" class="btn primary">Valider</button>
+      </footer>
+    </form>
+  </div>
+</div>
